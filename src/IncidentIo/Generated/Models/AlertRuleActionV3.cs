@@ -8,7 +8,7 @@ using System;
 namespace IncidentIo.Models
 {
     /// <summary>
-    /// One action a branch takes. Set type, and the object of the same name with the action&apos;s parameters. An investigate action has no parameters.
+    /// One action a branch takes. Set type, and the object of the same name with the action&apos;s parameters.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AlertRuleActionV3 : IAdditionalDataHolder, IParsable

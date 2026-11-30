@@ -23,9 +23,5 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         CreateIncident,
         #pragma warning restore CS1591
-        [EnumMember(Value = "investigate")]
-        #pragma warning disable CS1591
-        Investigate,
-        #pragma warning restore CS1591
     }
 }
