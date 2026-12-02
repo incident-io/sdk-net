@@ -167,6 +167,10 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         PolicyFindingsManage,
         #pragma warning restore CS1591
+        [EnumMember(Value = "private_policies_editor")]
+        #pragma warning disable CS1591
+        PrivatePoliciesEditor,
+        #pragma warning restore CS1591
         [EnumMember(Value = "pay_reports_viewer")]
         #pragma warning disable CS1591
         PayReportsViewer,

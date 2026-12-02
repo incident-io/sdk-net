@@ -56,7 +56,7 @@ namespace IncidentIo.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The priority associated with this escalation.</summary>
+        /// <summary>The escalation urgency this escalation pages with. This used to be the alert priority.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::IncidentIo.Models.EscalationPriorityV2? Priority { get; set; }

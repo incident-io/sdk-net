@@ -8,14 +8,14 @@ using System;
 namespace IncidentIo.Models
 {
     /// <summary>
-    /// The priority associated with this escalation.
+    /// The escalation urgency this escalation pages with. This used to be the alert priority.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EscalationPriorityV2 : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The human readable label for this priority</summary>
+        /// <summary>The name of the escalation urgency this escalation pages with</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
