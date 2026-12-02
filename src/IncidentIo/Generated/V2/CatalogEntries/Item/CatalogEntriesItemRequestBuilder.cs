@@ -34,7 +34,7 @@ namespace IncidentIo.V2.CatalogEntries.Item
         {
         }
         /// <summary>
-        /// Archives a catalog entry.
+        /// Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -179,7 +179,7 @@ namespace IncidentIo.V2.CatalogEntries.Item
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.CatalogUpdateEntryResultV2>(requestInfo, global::IncidentIo.Models.CatalogUpdateEntryResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Archives a catalog entry.
+        /// Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

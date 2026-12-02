@@ -34,7 +34,7 @@ namespace IncidentIo.V3.CatalogEntries.Actions.BulkArchive
         {
         }
         /// <summary>
-        /// Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.Entries that don&apos;t exist, are already archived, or belong to a different catalog type are skipped and don&apos;t fail the request. If any of the entries set attributes that you don&apos;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived.
+        /// Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.Entries that don&apos;t exist, are already archived, or belong to a different catalog type are skipped and don&apos;t fail the request. If any of the entries set attributes that you don&apos;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived. If alert rules depend on any of the entries, the request fails with a 422 that lists those rules, and no entries are archived.
         /// </summary>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -82,7 +82,7 @@ namespace IncidentIo.V3.CatalogEntries.Actions.BulkArchive
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.Entries that don&apos;t exist, are already archived, or belong to a different catalog type are skipped and don&apos;t fail the request. If any of the entries set attributes that you don&apos;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived.
+        /// Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.Entries that don&apos;t exist, are already archived, or belong to a different catalog type are skipped and don&apos;t fail the request. If any of the entries set attributes that you don&apos;t have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived. If alert rules depend on any of the entries, the request fails with a 422 that lists those rules, and no entries are archived.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
