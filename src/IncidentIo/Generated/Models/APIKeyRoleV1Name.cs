@@ -211,5 +211,9 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         AccessControlManage,
         #pragma warning restore CS1591
+        [EnumMember(Value = "audit_logs_viewer")]
+        #pragma warning disable CS1591
+        AuditLogsViewer,
+        #pragma warning restore CS1591
     }
 }
