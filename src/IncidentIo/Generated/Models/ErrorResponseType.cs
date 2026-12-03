@@ -19,6 +19,10 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         ResourceForbidden,
         #pragma warning restore CS1591
+        [EnumMember(Value = "payment_required")]
+        #pragma warning disable CS1591
+        PaymentRequired,
+        #pragma warning restore CS1591
         [EnumMember(Value = "not_found")]
         #pragma warning disable CS1591
         NotFound,

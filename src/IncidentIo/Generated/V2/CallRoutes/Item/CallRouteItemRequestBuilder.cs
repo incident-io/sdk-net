@@ -53,6 +53,7 @@ namespace IncidentIo.V2.CallRoutes.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 402 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 405 status code</exception>
@@ -78,6 +79,7 @@ namespace IncidentIo.V2.CallRoutes.Item
             {
                 { "400", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "402", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "405", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
@@ -101,6 +103,7 @@ namespace IncidentIo.V2.CallRoutes.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 402 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 405 status code</exception>
@@ -127,6 +130,7 @@ namespace IncidentIo.V2.CallRoutes.Item
             {
                 { "400", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "402", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "405", global::IncidentIo.Models.ErrorResponse.CreateFromDiscriminatorValue },
