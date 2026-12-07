@@ -21,6 +21,7 @@ namespace IncidentIo.V2.EscalationPaths
         /// <summary>Gets an item from the IncidentIo.v2.escalation_paths.item collection</summary>
         /// <param name="position">Unique identifier for this escalation path.</param>
         /// <returns>A <see cref="global::IncidentIo.V2.EscalationPaths.Item.EscalationPathsItemRequestBuilder"/></returns>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.EscalationPaths.Item.EscalationPathsItemRequestBuilder this[string position]
         {
             get
@@ -47,7 +48,7 @@ namespace IncidentIo.V2.EscalationPaths
         {
         }
         /// <summary>
-        /// List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.EscalationPathsListResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,6 +67,7 @@ namespace IncidentIo.V2.EscalationPaths
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::IncidentIo.Models.EscalationPathsListResultV2?> GetAsync(Action<RequestConfiguration<global::IncidentIo.V2.EscalationPaths.EscalationPathsRequestBuilder.EscalationPathsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -96,7 +98,7 @@ namespace IncidentIo.V2.EscalationPaths
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.EscalationPathsListResultV2>(requestInfo, global::IncidentIo.Models.EscalationPathsListResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create an escalation path.An escalation path is a series of steps that describe how a page should be escalated,represented as graph, supporting conditional branches based on alert priority and workingintervals.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalation_paths&lt;/code&gt; instead.Create an escalation path.An escalation path is a series of steps that describe how a page should be escalated,represented as graph, supporting conditional branches based on alert priority and workingintervals.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.EscalationPathsCreateResultV2"/></returns>
         /// <param name="body">The request body</param>
@@ -116,6 +118,7 @@ namespace IncidentIo.V2.EscalationPaths
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::IncidentIo.Models.EscalationPathsCreateResultV2?> PostAsync(global::IncidentIo.Models.EscalationPathsCreatePayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -147,10 +150,11 @@ namespace IncidentIo.V2.EscalationPaths
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.EscalationPathsCreateResultV2>(requestInfo, global::IncidentIo.Models.EscalationPathsCreateResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::IncidentIo.V2.EscalationPaths.EscalationPathsRequestBuilder.EscalationPathsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -166,11 +170,12 @@ namespace IncidentIo.V2.EscalationPaths
             return requestInfo;
         }
         /// <summary>
-        /// Create an escalation path.An escalation path is a series of steps that describe how a page should be escalated,represented as graph, supporting conditional branches based on alert priority and workingintervals.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalation_paths&lt;/code&gt; instead.Create an escalation path.An escalation path is a series of steps that describe how a page should be escalated,represented as graph, supporting conditional branches based on alert priority and workingintervals.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::IncidentIo.Models.EscalationPathsCreatePayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -192,12 +197,13 @@ namespace IncidentIo.V2.EscalationPaths
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.V2.EscalationPaths.EscalationPathsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.EscalationPaths.EscalationPathsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::IncidentIo.V2.EscalationPaths.EscalationPathsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EscalationPathsRequestBuilderGetQueryParameters 

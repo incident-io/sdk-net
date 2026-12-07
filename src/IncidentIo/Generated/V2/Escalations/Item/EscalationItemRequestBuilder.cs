@@ -19,6 +19,7 @@ namespace IncidentIo.V2.Escalations.Item
     public partial class EscalationItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The actions property</summary>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.Escalations.Item.Actions.ActionsRequestBuilder Actions
         {
             get => new global::IncidentIo.V2.Escalations.Item.Actions.ActionsRequestBuilder(PathParameters, RequestAdapter);
@@ -40,7 +41,7 @@ namespace IncidentIo.V2.Escalations.Item
         {
         }
         /// <summary>
-        /// Show a specific escalation.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalations/{id}&lt;/code&gt; instead.Show a specific escalation.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.EscalationsShowResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,6 +60,7 @@ namespace IncidentIo.V2.Escalations.Item
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::IncidentIo.Models.EscalationsShowResultV2?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -89,10 +91,11 @@ namespace IncidentIo.V2.Escalations.Item
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.EscalationsShowResultV2>(requestInfo, global::IncidentIo.Models.EscalationsShowResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Show a specific escalation.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalations/{id}&lt;/code&gt; instead.Show a specific escalation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -112,6 +115,7 @@ namespace IncidentIo.V2.Escalations.Item
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.V2.Escalations.Item.EscalationItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.Escalations.Item.EscalationItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::IncidentIo.V2.Escalations.Item.EscalationItemRequestBuilder(rawUrl, RequestAdapter);

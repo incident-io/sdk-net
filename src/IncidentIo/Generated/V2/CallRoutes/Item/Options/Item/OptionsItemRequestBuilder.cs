@@ -34,7 +34,7 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
         {
         }
         /// <summary>
-        /// Remove an option from a call route&apos;s phone-tree menu.A route has to route calls somewhere, so give it a path before removing its lastoption.
+        /// Deprecated: use &lt;code&gt;DELETE /v3/call_routes/{call_route_id}/options/{id}&lt;/code&gt; instead.Remove an option from a call route&apos;s phone-tree menu.A route has to route calls somewhere, so give it a path before removing its lastoption.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -52,6 +52,7 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -82,7 +83,7 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Show a single phone-tree option.
+        /// Deprecated: use &lt;code&gt;GET /v3/call_routes/{call_route_id}/options/{id}&lt;/code&gt; instead.Show a single phone-tree option.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.CallRoutesShowOptionResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -101,6 +102,7 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::IncidentIo.Models.CallRoutesShowOptionResultV2?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -131,7 +133,7 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.CallRoutesShowOptionResultV2>(requestInfo, global::IncidentIo.Models.CallRoutesShowOptionResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Replace a phone-tree option.Two live options can&apos;t share a digit, so moving an option onto a digit the menualready uses is rejected.
+        /// Deprecated: use &lt;code&gt;PUT /v3/call_routes/{call_route_id}/options/{id}&lt;/code&gt; instead.Replace a phone-tree option.Two live options can&apos;t share a digit, so moving an option onto a digit the menualready uses is rejected.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.CallRoutesUpdateOptionResultV2"/></returns>
         /// <param name="body">The request body</param>
@@ -151,6 +153,7 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::IncidentIo.Models.CallRoutesUpdateOptionResultV2?> PutAsync(global::IncidentIo.Models.CallRoutesUpdateOptionPayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -182,10 +185,11 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.CallRoutesUpdateOptionResultV2>(requestInfo, global::IncidentIo.Models.CallRoutesUpdateOptionResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Remove an option from a call route&apos;s phone-tree menu.A route has to route calls somewhere, so give it a path before removing its lastoption.
+        /// Deprecated: use &lt;code&gt;DELETE /v3/call_routes/{call_route_id}/options/{id}&lt;/code&gt; instead.Remove an option from a call route&apos;s phone-tree menu.A route has to route calls somewhere, so give it a path before removing its lastoption.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -201,10 +205,11 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
             return requestInfo;
         }
         /// <summary>
-        /// Show a single phone-tree option.
+        /// Deprecated: use &lt;code&gt;GET /v3/call_routes/{call_route_id}/options/{id}&lt;/code&gt; instead.Show a single phone-tree option.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -220,11 +225,12 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
             return requestInfo;
         }
         /// <summary>
-        /// Replace a phone-tree option.Two live options can&apos;t share a digit, so moving an option onto a digit the menualready uses is rejected.
+        /// Deprecated: use &lt;code&gt;PUT /v3/call_routes/{call_route_id}/options/{id}&lt;/code&gt; instead.Replace a phone-tree option.Two live options can&apos;t share a digit, so moving an option onto a digit the menualready uses is rejected.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::IncidentIo.Models.CallRoutesUpdateOptionPayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -246,6 +252,7 @@ namespace IncidentIo.V2.CallRoutes.Item.Options.Item
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.V2.CallRoutes.Item.Options.Item.OptionsItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.CallRoutes.Item.Options.Item.OptionsItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::IncidentIo.V2.CallRoutes.Item.Options.Item.OptionsItemRequestBuilder(rawUrl, RequestAdapter);

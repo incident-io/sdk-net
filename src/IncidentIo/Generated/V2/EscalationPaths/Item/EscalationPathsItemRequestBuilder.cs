@@ -34,7 +34,7 @@ namespace IncidentIo.V2.EscalationPaths.Item
         {
         }
         /// <summary>
-        /// Archives an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;DELETE /v3/escalation_paths/{id}&lt;/code&gt; instead.Archives an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -52,6 +52,7 @@ namespace IncidentIo.V2.EscalationPaths.Item
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -82,7 +83,7 @@ namespace IncidentIo.V2.EscalationPaths.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Show an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths/{id}&lt;/code&gt; instead. Returns a 409 for a path that branches on escalation urgency.Show an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.EscalationPathsShowResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -101,6 +102,7 @@ namespace IncidentIo.V2.EscalationPaths.Item
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::IncidentIo.Models.EscalationPathsShowResultV2?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -131,7 +133,7 @@ namespace IncidentIo.V2.EscalationPaths.Item
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.EscalationPathsShowResultV2>(requestInfo, global::IncidentIo.Models.EscalationPathsShowResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;PUT /v3/escalation_paths/{id}&lt;/code&gt; instead.Updates an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.EscalationPathsUpdateResultV2"/></returns>
         /// <param name="body">The request body</param>
@@ -151,6 +153,7 @@ namespace IncidentIo.V2.EscalationPaths.Item
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::IncidentIo.Models.EscalationPathsUpdateResultV2?> PutAsync(global::IncidentIo.Models.EscalationPathsUpdatePayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -182,10 +185,11 @@ namespace IncidentIo.V2.EscalationPaths.Item
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.EscalationPathsUpdateResultV2>(requestInfo, global::IncidentIo.Models.EscalationPathsUpdateResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Archives an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;DELETE /v3/escalation_paths/{id}&lt;/code&gt; instead.Archives an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -201,10 +205,11 @@ namespace IncidentIo.V2.EscalationPaths.Item
             return requestInfo;
         }
         /// <summary>
-        /// Show an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths/{id}&lt;/code&gt; instead. Returns a 409 for a path that branches on escalation urgency.Show an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -220,11 +225,12 @@ namespace IncidentIo.V2.EscalationPaths.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
+        /// Deprecated: use &lt;code&gt;PUT /v3/escalation_paths/{id}&lt;/code&gt; instead.Updates an escalation path.We recommend you create escalation paths in the incident.io dashboard where our pathbuilder makes it easy to use conditions and visualise the path.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPutRequestInformation(global::IncidentIo.Models.EscalationPathsUpdatePayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -246,6 +252,7 @@ namespace IncidentIo.V2.EscalationPaths.Item
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.V2.EscalationPaths.Item.EscalationPathsItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.EscalationPaths.Item.EscalationPathsItemRequestBuilder WithUrl(string rawUrl)
         {
             return new global::IncidentIo.V2.EscalationPaths.Item.EscalationPathsItemRequestBuilder(rawUrl, RequestAdapter);

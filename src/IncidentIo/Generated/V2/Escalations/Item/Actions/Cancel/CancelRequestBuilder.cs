@@ -34,7 +34,7 @@ namespace IncidentIo.V2.Escalations.Item.Actions.Cancel
         {
         }
         /// <summary>
-        /// Cancel an escalation.Cancelling an escalation stops any further paging: notifications cease and theescalation will not advance to further levels or repeat. This works on escalationsthat are still paging (for example to silence a page when an incident is resolvedbefore anyone acknowledges it) as well as snoozed ones. Escalations that have alreadyresolved or expired cannot be cancelled, and cancelling an already-cancelledescalation is a no-op.To use this API, you will need an API key with the &quot;Create and manage escalations&quot; permission.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalations/{id}/actions/cancel&lt;/code&gt; instead.Cancel an escalation.Cancelling an escalation stops any further paging: notifications cease and theescalation will not advance to further levels or repeat. This works on escalationsthat are still paging (for example to silence a page when an incident is resolvedbefore anyone acknowledges it) as well as snoozed ones. Escalations that have alreadyresolved or expired cannot be cancelled, and cancelling an already-cancelledescalation is a no-op.To use this API, you will need an API key with the &quot;Create and manage escalations&quot; permission.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -53,6 +53,7 @@ namespace IncidentIo.V2.Escalations.Item.Actions.Cancel
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -83,10 +84,11 @@ namespace IncidentIo.V2.Escalations.Item.Actions.Cancel
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Cancel an escalation.Cancelling an escalation stops any further paging: notifications cease and theescalation will not advance to further levels or repeat. This works on escalationsthat are still paging (for example to silence a page when an incident is resolvedbefore anyone acknowledges it) as well as snoozed ones. Escalations that have alreadyresolved or expired cannot be cancelled, and cancelling an already-cancelledescalation is a no-op.To use this API, you will need an API key with the &quot;Create and manage escalations&quot; permission.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalations/{id}/actions/cancel&lt;/code&gt; instead.Cancel an escalation.Cancelling an escalation stops any further paging: notifications cease and theescalation will not advance to further levels or repeat. This works on escalationsthat are still paging (for example to silence a page when an incident is resolvedbefore anyone acknowledges it) as well as snoozed ones. Escalations that have alreadyresolved or expired cannot be cancelled, and cancelling an already-cancelledescalation is a no-op.To use this API, you will need an API key with the &quot;Create and manage escalations&quot; permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -106,6 +108,7 @@ namespace IncidentIo.V2.Escalations.Item.Actions.Cancel
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.V2.Escalations.Item.Actions.Cancel.CancelRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.Escalations.Item.Actions.Cancel.CancelRequestBuilder WithUrl(string rawUrl)
         {
             return new global::IncidentIo.V2.Escalations.Item.Actions.Cancel.CancelRequestBuilder(rawUrl, RequestAdapter);

@@ -4,9 +4,13 @@ using IncidentIo.V3.Actions;
 using IncidentIo.V3.AlertGroupingPreferences;
 using IncidentIo.V3.AlertRoutes;
 using IncidentIo.V3.AlertRules;
+using IncidentIo.V3.CallRoutes;
 using IncidentIo.V3.CatalogEntries;
 using IncidentIo.V3.CatalogResources;
 using IncidentIo.V3.CatalogTypes;
+using IncidentIo.V3.EscalationPathTemplates;
+using IncidentIo.V3.EscalationPaths;
+using IncidentIo.V3.Escalations;
 using IncidentIo.V3.FollowUps;
 using IncidentIo.V3.IncidentForms;
 using IncidentIo.V3.TeamGroupingPreferences;
@@ -45,6 +49,11 @@ namespace IncidentIo.V3
         {
             get => new global::IncidentIo.V3.AlertRules.AlertRulesRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The call_routes property</summary>
+        public global::IncidentIo.V3.CallRoutes.CallRoutesRequestBuilder CallRoutes
+        {
+            get => new global::IncidentIo.V3.CallRoutes.CallRoutesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The catalog_entries property</summary>
         public global::IncidentIo.V3.CatalogEntries.CatalogEntriesRequestBuilder CatalogEntries
         {
@@ -59,6 +68,21 @@ namespace IncidentIo.V3
         public global::IncidentIo.V3.CatalogTypes.CatalogTypesRequestBuilder CatalogTypes
         {
             get => new global::IncidentIo.V3.CatalogTypes.CatalogTypesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The escalation_path_templates property</summary>
+        public global::IncidentIo.V3.EscalationPathTemplates.EscalationPathTemplatesRequestBuilder EscalationPathTemplates
+        {
+            get => new global::IncidentIo.V3.EscalationPathTemplates.EscalationPathTemplatesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The escalation_paths property</summary>
+        public global::IncidentIo.V3.EscalationPaths.EscalationPathsRequestBuilder EscalationPaths
+        {
+            get => new global::IncidentIo.V3.EscalationPaths.EscalationPathsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The escalations property</summary>
+        public global::IncidentIo.V3.Escalations.EscalationsRequestBuilder Escalations
+        {
+            get => new global::IncidentIo.V3.Escalations.EscalationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The follow_ups property</summary>
         public global::IncidentIo.V3.FollowUps.FollowUpsRequestBuilder FollowUps

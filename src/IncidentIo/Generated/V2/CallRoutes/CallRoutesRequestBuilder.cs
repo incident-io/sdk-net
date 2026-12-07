@@ -21,6 +21,7 @@ namespace IncidentIo.V2.CallRoutes
         /// <summary>Gets an item from the IncidentIo.v2.call_routes.item collection</summary>
         /// <param name="position">The call route&apos;s ID</param>
         /// <returns>A <see cref="global::IncidentIo.V2.CallRoutes.Item.CallRouteItemRequestBuilder"/></returns>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.CallRoutes.Item.CallRouteItemRequestBuilder this[string position]
         {
             get
@@ -47,7 +48,7 @@ namespace IncidentIo.V2.CallRoutes
         {
         }
         /// <summary>
-        /// List all call routes for this organisation.
+        /// Deprecated: use &lt;code&gt;GET /v3/call_routes&lt;/code&gt; instead.List all call routes for this organisation.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.CallRoutesListResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -66,6 +67,7 @@ namespace IncidentIo.V2.CallRoutes
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::IncidentIo.Models.CallRoutesListResultV2?> GetAsync(Action<RequestConfiguration<global::IncidentIo.V2.CallRoutes.CallRoutesRequestBuilder.CallRoutesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -96,10 +98,11 @@ namespace IncidentIo.V2.CallRoutes
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.CallRoutesListResultV2>(requestInfo, global::IncidentIo.Models.CallRoutesListResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List all call routes for this organisation.
+        /// Deprecated: use &lt;code&gt;GET /v3/call_routes&lt;/code&gt; instead.List all call routes for this organisation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::IncidentIo.V2.CallRoutes.CallRoutesRequestBuilder.CallRoutesRequestBuilderGetQueryParameters>>? requestConfiguration = default)
@@ -119,12 +122,13 @@ namespace IncidentIo.V2.CallRoutes
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.V2.CallRoutes.CallRoutesRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.CallRoutes.CallRoutesRequestBuilder WithUrl(string rawUrl)
         {
             return new global::IncidentIo.V2.CallRoutes.CallRoutesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List all call routes for this organisation.
+        /// Deprecated: use &lt;code&gt;GET /v3/call_routes&lt;/code&gt; instead.List all call routes for this organisation.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CallRoutesRequestBuilderGetQueryParameters 

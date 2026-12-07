@@ -34,7 +34,7 @@ namespace IncidentIo.V2.Escalations.Item.Actions.CheckPermissions
         {
         }
         /// <summary>
-        /// Check whether the given users can currently acknowledge, decline, or snooze an escalation.This is a read-only projection of the escalation&apos;s current state, intended for decidingwhich response actions to surface to each user in a custom integration.To use this API, you will need an API key that can view escalations and users.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalations/{escalation_id}/actions/check_permissions&lt;/code&gt; instead.Check whether the given users can currently acknowledge, decline, or snooze an escalation.This is a read-only projection of the escalation&apos;s current state, intended for decidingwhich response actions to surface to each user in a custom integration.To use this API, you will need an API key that can view escalations and users.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.EscalationsCheckEscalationPermissionsResultV2"/></returns>
         /// <param name="body">The request body</param>
@@ -54,6 +54,7 @@ namespace IncidentIo.V2.Escalations.Item.Actions.CheckPermissions
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::IncidentIo.Models.ErrorResponse">When receiving a 500 status code</exception>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::IncidentIo.Models.EscalationsCheckEscalationPermissionsResultV2?> PostAsync(global::IncidentIo.Models.EscalationsCheckEscalationPermissionsPayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -85,11 +86,12 @@ namespace IncidentIo.V2.Escalations.Item.Actions.CheckPermissions
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.EscalationsCheckEscalationPermissionsResultV2>(requestInfo, global::IncidentIo.Models.EscalationsCheckEscalationPermissionsResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Check whether the given users can currently acknowledge, decline, or snooze an escalation.This is a read-only projection of the escalation&apos;s current state, intended for decidingwhich response actions to surface to each user in a custom integration.To use this API, you will need an API key that can view escalations and users.
+        /// Deprecated: use &lt;code&gt;POST /v3/escalations/{escalation_id}/actions/check_permissions&lt;/code&gt; instead.Check whether the given users can currently acknowledge, decline, or snooze an escalation.This is a read-only projection of the escalation&apos;s current state, intended for decidingwhich response actions to surface to each user in a custom integration.To use this API, you will need an API key that can view escalations and users.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::IncidentIo.Models.EscalationsCheckEscalationPermissionsPayloadV2 body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
@@ -111,6 +113,7 @@ namespace IncidentIo.V2.Escalations.Item.Actions.CheckPermissions
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.V2.Escalations.Item.Actions.CheckPermissions.CheckPermissionsRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
+        [Obsolete("This endpoint is deprecated in the incident.io API. See https://api-docs.incident.io/ for the recommended replacement.")]
         public global::IncidentIo.V2.Escalations.Item.Actions.CheckPermissions.CheckPermissionsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::IncidentIo.V2.Escalations.Item.Actions.CheckPermissions.CheckPermissionsRequestBuilder(rawUrl, RequestAdapter);

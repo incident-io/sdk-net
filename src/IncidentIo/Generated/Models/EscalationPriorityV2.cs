@@ -8,7 +8,7 @@ using System;
 namespace IncidentIo.Models
 {
     /// <summary>
-    /// The escalation urgency this escalation pages with. This used to be the alert priority.
+    /// Deprecated: use urgency in Escalations V3 or the _v2 escalation webhooks. The escalation urgency this escalation pages with. This used to be the alert priority.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EscalationPriorityV2 : IAdditionalDataHolder, IParsable
