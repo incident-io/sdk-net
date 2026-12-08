@@ -14,13 +14,13 @@ namespace IncidentIo.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The blocks of rules, in order. Every block runs for an alert.</summary>
+        /// <summary>The blocks of rules, in order. Every enabled block runs for an alert.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::IncidentIo.Models.AlertRuleBlockV3>? Blocks { get; set; }
+        public List<global::IncidentIo.Models.AlertRuleBlockPayloadV3>? Blocks { get; set; }
 #nullable restore
 #else
-        public List<global::IncidentIo.Models.AlertRuleBlockV3> Blocks { get; set; }
+        public List<global::IncidentIo.Models.AlertRuleBlockPayloadV3> Blocks { get; set; }
 #endif
         /// <summary>Expressions the blocks&apos; conditions and actions reference. Omit it when the rules use none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -65,7 +65,7 @@ namespace IncidentIo.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "blocks", n => { Blocks = n.GetCollectionOfObjectValues<global::IncidentIo.Models.AlertRuleBlockV3>(global::IncidentIo.Models.AlertRuleBlockV3.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "blocks", n => { Blocks = n.GetCollectionOfObjectValues<global::IncidentIo.Models.AlertRuleBlockPayloadV3>(global::IncidentIo.Models.AlertRuleBlockPayloadV3.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "expressions", n => { Expressions = n.GetCollectionOfObjectValues<global::IncidentIo.Models.ExpressionPayloadV3>(global::IncidentIo.Models.ExpressionPayloadV3.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "message_template", n => { MessageTemplate = n.GetObjectValue<global::IncidentIo.Models.EngineParamBindingPayloadV3>(global::IncidentIo.Models.EngineParamBindingPayloadV3.CreateFromDiscriminatorValue); } },
                 { "version", n => { Version = n.GetLongValue(); } },
@@ -78,7 +78,7 @@ namespace IncidentIo.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::IncidentIo.Models.AlertRuleBlockV3>("blocks", Blocks);
+            writer.WriteCollectionOfObjectValues<global::IncidentIo.Models.AlertRuleBlockPayloadV3>("blocks", Blocks);
             writer.WriteCollectionOfObjectValues<global::IncidentIo.Models.ExpressionPayloadV3>("expressions", Expressions);
             writer.WriteObjectValue<global::IncidentIo.Models.EngineParamBindingPayloadV3>("message_template", MessageTemplate);
             writer.WriteLongValue("version", Version);

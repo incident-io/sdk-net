@@ -48,7 +48,7 @@ namespace IncidentIo.V2.EscalationPaths
         {
         }
         /// <summary>
-        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Leaves out any path that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; to see every path.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         /// <returns>A <see cref="global::IncidentIo.Models.EscalationPathsListResultV2"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -150,7 +150,7 @@ namespace IncidentIo.V2.EscalationPaths
             return await RequestAdapter.SendAsync<global::IncidentIo.Models.EscalationPathsCreateResultV2>(requestInfo, global::IncidentIo.Models.EscalationPathsCreateResultV2.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Leaves out any path that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; to see every path.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -203,7 +203,7 @@ namespace IncidentIo.V2.EscalationPaths
             return new global::IncidentIo.V2.EscalationPaths.EscalationPathsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Returns a 409 if any path branches on escalation urgency.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
+        /// Deprecated: use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; instead. Leaves out any path that branches on escalation urgency, so a page can hold fewer than &lt;code&gt;page_size&lt;/code&gt; results, or none, while &lt;code&gt;after&lt;/code&gt; is still set. Keep paging until &lt;code&gt;after&lt;/code&gt; is empty. Use &lt;code&gt;GET /v3/escalation_paths&lt;/code&gt; to see every path.List all escalation paths in your account.An escalation path is a series of steps that describe how a page should be escalated,represented as a graph, supporting conditional branches based on alert priority andworking intervals.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EscalationPathsRequestBuilderGetQueryParameters 

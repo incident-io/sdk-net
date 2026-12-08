@@ -23,6 +23,8 @@ namespace IncidentIo.Models
 #else
         public List<global::IncidentIo.Models.AlertRuleBranchV3> Branches { get; set; }
 #endif
+        /// <summary>Whether the block runs. A disabled block is kept, but never matches an alert.</summary>
+        public bool? Enabled { get; set; }
         /// <summary>Identifier for this block, unique within the set. Choose a readable key and send the same one on every update, so the block keeps its identity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -65,6 +67,7 @@ namespace IncidentIo.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "branches", n => { Branches = n.GetCollectionOfObjectValues<global::IncidentIo.Models.AlertRuleBranchV3>(global::IncidentIo.Models.AlertRuleBranchV3.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "message_template", n => { MessageTemplate = n.GetObjectValue<global::IncidentIo.Models.EngineParamBindingPayloadV3>(global::IncidentIo.Models.EngineParamBindingPayloadV3.CreateFromDiscriminatorValue); } },
             };
@@ -77,6 +80,7 @@ namespace IncidentIo.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::IncidentIo.Models.AlertRuleBranchV3>("branches", Branches);
+            writer.WriteBoolValue("enabled", Enabled);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::IncidentIo.Models.EngineParamBindingPayloadV3>("message_template", MessageTemplate);
             writer.WriteAdditionalData(AdditionalData);

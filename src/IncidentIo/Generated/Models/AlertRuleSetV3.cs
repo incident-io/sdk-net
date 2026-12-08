@@ -15,7 +15,7 @@ namespace IncidentIo.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The blocks of rules, in order. Every block runs for an alert.</summary>
+        /// <summary>The blocks of rules, in order. Every enabled block runs for an alert.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::IncidentIo.Models.AlertRuleBlockV3>? Blocks { get; set; }
