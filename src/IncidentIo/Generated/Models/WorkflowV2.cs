@@ -42,6 +42,14 @@ namespace IncidentIo.Models
 #else
         public List<global::IncidentIo.Models.ExpressionV2> Expressions { get; set; }
 #endif
+        /// <summary>The failure_notification_config property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::IncidentIo.Models.WorkflowFailureNotificationConfigV2? FailureNotificationConfig { get; set; }
+#nullable restore
+#else
+        public global::IncidentIo.Models.WorkflowFailureNotificationConfigV2 FailureNotificationConfig { get; set; }
+#endif
         /// <summary>Folder to display the workflow in</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -166,6 +174,7 @@ namespace IncidentIo.Models
                 { "continue_on_step_error", n => { ContinueOnStepError = n.GetBoolValue(); } },
                 { "delay", n => { Delay = n.GetObjectValue<global::IncidentIo.Models.WorkflowDelayV2>(global::IncidentIo.Models.WorkflowDelayV2.CreateFromDiscriminatorValue); } },
                 { "expressions", n => { Expressions = n.GetCollectionOfObjectValues<global::IncidentIo.Models.ExpressionV2>(global::IncidentIo.Models.ExpressionV2.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "failure_notification_config", n => { FailureNotificationConfig = n.GetObjectValue<global::IncidentIo.Models.WorkflowFailureNotificationConfigV2>(global::IncidentIo.Models.WorkflowFailureNotificationConfigV2.CreateFromDiscriminatorValue); } },
                 { "folder", n => { Folder = n.GetStringValue(); } },
                 { "form_fields", n => { FormFields = n.GetCollectionOfObjectValues<global::IncidentIo.Models.WorkflowFormFieldV2>(global::IncidentIo.Models.WorkflowFormFieldV2.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -197,6 +206,7 @@ namespace IncidentIo.Models
             writer.WriteBoolValue("continue_on_step_error", ContinueOnStepError);
             writer.WriteObjectValue<global::IncidentIo.Models.WorkflowDelayV2>("delay", Delay);
             writer.WriteCollectionOfObjectValues<global::IncidentIo.Models.ExpressionV2>("expressions", Expressions);
+            writer.WriteObjectValue<global::IncidentIo.Models.WorkflowFailureNotificationConfigV2>("failure_notification_config", FailureNotificationConfig);
             writer.WriteStringValue("folder", Folder);
             writer.WriteCollectionOfObjectValues<global::IncidentIo.Models.WorkflowFormFieldV2>("form_fields", FormFields);
             writer.WriteStringValue("id", Id);
