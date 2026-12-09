@@ -32878,8 +32878,7 @@
       "AuditLogCreditTermsAcceptedMetadataV2": {
         "example": {
           "accepted_by_user_id": "01JV9EMFCFRGCFVNDWTBKT2EBR",
-          "on_demand_rate": "1.00 USD",
-          "terms_version": "2026-12-15"
+          "on_demand_rate": "1.00 USD"
         },
         "properties": {
           "accepted_by_user_id": {
@@ -32891,15 +32890,9 @@
             "description": "The on-demand rate per credit shown when the terms were accepted",
             "example": "1.00 USD",
             "type": "string"
-          },
-          "terms_version": {
-            "description": "The version of the online terms that was accepted",
-            "example": "2026-12-15",
-            "type": "string"
           }
         },
         "required": [
-          "terms_version",
           "on_demand_rate",
           "accepted_by_user_id"
         ],
@@ -42207,14 +42200,13 @@
           },
           "metadata": {
             "accepted_by_user_id": "01JV9EMFCFRGCFVNDWTBKT2EBR",
-            "on_demand_rate": "1.00 USD",
-            "terms_version": "2026-12-15"
+            "on_demand_rate": "1.00 USD"
           },
           "occurred_at": "2021-08-17T13:28:57.801578Z",
           "targets": [
             {
               "id": "01FCNDV6P870EA6S7TK1DSYDG0",
-              "name": "Credit terms (2026-12-15)",
+              "name": "Credit terms",
               "type": "credit_terms_acceptance"
             }
           ],
@@ -42246,7 +42238,7 @@
             "example": [
               {
                 "id": "01FCNDV6P870EA6S7TK1DSYDG0",
-                "name": "Credit terms (2026-12-15)",
+                "name": "Credit terms",
                 "type": "credit_terms_acceptance"
               }
             ],
@@ -272973,14 +272965,13 @@
                   },
                   "metadata": {
                     "accepted_by_user_id": "01JV9EMFCFRGCFVNDWTBKT2EBR",
-                    "on_demand_rate": "1.00 USD",
-                    "terms_version": "2026-12-15"
+                    "on_demand_rate": "1.00 USD"
                   },
                   "occurred_at": "2021-08-17T13:28:57.801578Z",
                   "targets": [
                     {
                       "id": "01FCNDV6P870EA6S7TK1DSYDG0",
-                      "name": "Credit terms (2026-12-15)",
+                      "name": "Credit terms",
                       "type": "credit_terms_acceptance"
                     }
                   ],
