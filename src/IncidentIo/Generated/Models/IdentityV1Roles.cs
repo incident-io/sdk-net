@@ -219,5 +219,9 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         IncidentAlertsLink,
         #pragma warning restore CS1591
+        [EnumMember(Value = "post_incident_tasks_editor")]
+        #pragma warning disable CS1591
+        PostIncidentTasksEditor,
+        #pragma warning restore CS1591
     }
 }
