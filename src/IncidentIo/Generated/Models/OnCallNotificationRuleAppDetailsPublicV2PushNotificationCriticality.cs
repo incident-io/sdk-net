@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace IncidentIo.Models
 {
-    /// <summary>Controls the interruption level of push notifications. &apos;critical&apos; bypasses Do Not Disturb, &apos;active&apos; respects it.</summary>
+    /// <summary>Push notification criticality: whether push notifications bypass Do Not Disturb. &apos;critical&apos; bypasses it, &apos;active&apos; respects it.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum OnCallNotificationRuleAppDetailsPublicV2PushNotificationCriticality
     {

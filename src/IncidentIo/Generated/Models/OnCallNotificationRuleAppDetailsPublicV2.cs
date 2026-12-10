@@ -14,7 +14,7 @@ namespace IncidentIo.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Controls the interruption level of push notifications. &apos;critical&apos; bypasses Do Not Disturb, &apos;active&apos; respects it.</summary>
+        /// <summary>Push notification criticality: whether push notifications bypass Do Not Disturb. &apos;critical&apos; bypasses it, &apos;active&apos; respects it.</summary>
         public global::IncidentIo.Models.OnCallNotificationRuleAppDetailsPublicV2PushNotificationCriticality? PushNotificationCriticality { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::IncidentIo.Models.OnCallNotificationRuleAppDetailsPublicV2"/> and sets the default values.
