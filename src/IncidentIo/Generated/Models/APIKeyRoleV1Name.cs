@@ -223,5 +223,13 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         PostIncidentTasksEditor,
         #pragma warning restore CS1591
+        [EnumMember(Value = "read_connector_tools_use")]
+        #pragma warning disable CS1591
+        ReadConnectorToolsUse,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "connector_tools_use")]
+        #pragma warning disable CS1591
+        ConnectorToolsUse,
+        #pragma warning restore CS1591
     }
 }
