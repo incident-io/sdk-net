@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using IncidentIo.V3.CatalogEntries.Actions.BulkArchive;
 using IncidentIo.V3.CatalogEntries.Actions.BulkUpdate;
+using IncidentIo.V3.CatalogEntries.Actions.BulkUpsert;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
@@ -25,6 +26,11 @@ namespace IncidentIo.V3.CatalogEntries.Actions
         public global::IncidentIo.V3.CatalogEntries.Actions.BulkUpdate.BulkUpdateRequestBuilder BulkUpdate
         {
             get => new global::IncidentIo.V3.CatalogEntries.Actions.BulkUpdate.BulkUpdateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The bulk_upsert property</summary>
+        public global::IncidentIo.V3.CatalogEntries.Actions.BulkUpsert.BulkUpsertRequestBuilder BulkUpsert
+        {
+            get => new global::IncidentIo.V3.CatalogEntries.Actions.BulkUpsert.BulkUpsertRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::IncidentIo.V3.CatalogEntries.Actions.ActionsRequestBuilder"/> and sets the default values.

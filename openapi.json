@@ -35011,15 +35011,15 @@
       },
       "AuditLogTelemetryDataSourceQueriedMetadataV2": {
         "example": {
-          "access_mode": "restricted",
+          "access_mode": "default",
           "investigation_id": "01FCNDV6P870EA6S7TK1DSYDG0",
           "outcome": "granted",
           "surface": "chat"
         },
         "properties": {
           "access_mode": {
-            "description": "The data source's access mode at query time (default, restricted)",
-            "example": "restricted",
+            "description": "Deprecated: always default. Access grants decide who can query a data source.",
+            "example": "default",
             "type": "string"
           },
           "investigation_id": {
@@ -35047,7 +35047,7 @@
       },
       "AuditLogTelemetryDataSourceQueriedMetadataV2V2": {
         "example": {
-          "access_mode": "restricted",
+          "access_mode": "default",
           "investigation_id": "01FCNDV6P870EA6S7TK1DSYDG0",
           "outcome": "granted",
           "surface": "chat",
@@ -35055,8 +35055,8 @@
         },
         "properties": {
           "access_mode": {
-            "description": "The data source's access mode at query time (default, restricted)",
-            "example": "restricted",
+            "description": "Deprecated: always default. Access grants decide who can query a data source.",
+            "example": "default",
             "type": "string"
           },
           "investigation_id": {
@@ -71445,7 +71445,7 @@
             "user_agent": "Chrome/91.0.4472.114"
           },
           "metadata": {
-            "access_mode": "restricted",
+            "access_mode": "default",
             "investigation_id": "01FCNDV6P870EA6S7TK1DSYDG0",
             "outcome": "granted",
             "surface": "chat"
@@ -71530,7 +71530,7 @@
             "user_agent": "Chrome/91.0.4472.114"
           },
           "metadata": {
-            "access_mode": "restricted",
+            "access_mode": "default",
             "investigation_id": "01FCNDV6P870EA6S7TK1DSYDG0",
             "outcome": "granted",
             "surface": "chat",
@@ -71616,7 +71616,7 @@
             "user_agent": "Chrome/91.0.4472.114"
           },
           "metadata": {
-            "access_mode": "restricted",
+            "access_mode": "default",
             "investigation_id": "01FCNDV6P870EA6S7TK1DSYDG0",
             "outcome": "granted",
             "surface": "chat",
@@ -75453,6 +75453,86 @@
         ],
         "type": "object"
       },
+      "BulkUpsertEntryPayloadV3": {
+        "description": "An entry to create, or to update if an entry of the type already has its external ID",
+        "example": {
+          "aliases": [
+            "lawrence@incident.io",
+            "lawrence"
+          ],
+          "attribute_values": {
+            "abc123": {
+              "array_value": [
+                {
+                  "literal": "SEV123"
+                }
+              ],
+              "value": {
+                "literal": "SEV123"
+              }
+            }
+          },
+          "external_id": "761722cd-d1d7-477b-ac7e-90f9e079dc33",
+          "name": "Primary On-call",
+          "rank": 3
+        },
+        "properties": {
+          "aliases": {
+            "description": "Optional aliases that can be used to reference this entry",
+            "example": [
+              "lawrence@incident.io",
+              "lawrence"
+            ],
+            "items": {
+              "example": "abc123",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "attribute_values": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CatalogEngineParamBindingPayloadV3"
+            },
+            "description": "Values of this entry",
+            "example": {
+              "abc123": {
+                "array_value": [
+                  {
+                    "literal": "SEV123"
+                  }
+                ],
+                "value": {
+                  "literal": "SEV123"
+                }
+              }
+            },
+            "type": "object"
+          },
+          "external_id": {
+            "description": "Identifies the entry: an existing entry of the type with this external ID is updated, otherwise a new entry is created. Must be unique within the request.",
+            "example": "761722cd-d1d7-477b-ac7e-90f9e079dc33",
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name is the human readable name of this entry",
+            "example": "Primary On-call",
+            "type": "string"
+          },
+          "rank": {
+            "description": "When catalog type is ranked, this is used to help order things",
+            "example": 3,
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "external_id",
+          "name",
+          "attribute_values"
+        ],
+        "type": "object"
+      },
       "CallRouteAllowedCallerV2": {
         "description": "A phone number allowed to reach a call route.",
         "example": {
@@ -78684,6 +78764,120 @@
               "example": "abc123",
               "type": "string"
             },
+            "type": "array"
+          }
+        },
+        "required": [
+          "catalog_type_id",
+          "entries"
+        ],
+        "type": "object"
+      },
+      "CatalogBulkUpsertEntriesPayloadV3": {
+        "example": {
+          "catalog_type_id": "01GW2G3V0S59R238FAHPDS1R66",
+          "entries": [
+            {
+              "aliases": [
+                "lawrence@incident.io",
+                "lawrence"
+              ],
+              "attribute_values": {
+                "abc123": {
+                  "array_value": [
+                    {
+                      "literal": "SEV123"
+                    }
+                  ],
+                  "value": {
+                    "literal": "SEV123"
+                  }
+                }
+              },
+              "external_id": "761722cd-d1d7-477b-ac7e-90f9e079dc33",
+              "name": "Primary On-call",
+              "rank": 3
+            },
+            {
+              "aliases": [
+                "lawrence@incident.io",
+                "lawrence"
+              ],
+              "attribute_values": {
+                "abc123": {
+                  "array_value": [
+                    {
+                      "literal": "SEV123"
+                    }
+                  ],
+                  "value": {
+                    "literal": "SEV123"
+                  }
+                }
+              },
+              "external_id": "761722cd-d1d7-477b-ac7e-90f9e079dc33",
+              "name": "Primary On-call",
+              "rank": 3
+            }
+          ]
+        },
+        "properties": {
+          "catalog_type_id": {
+            "description": "The unique identifier of the catalog type to upsert entries into",
+            "example": "01GW2G3V0S59R238FAHPDS1R66",
+            "type": "string"
+          },
+          "entries": {
+            "description": "The entries to create or update. Maximum 250 entries per request.",
+            "example": [
+              {
+                "aliases": [
+                  "lawrence@incident.io",
+                  "lawrence"
+                ],
+                "attribute_values": {
+                  "abc123": {
+                    "array_value": [
+                      {
+                        "literal": "SEV123"
+                      }
+                    ],
+                    "value": {
+                      "literal": "SEV123"
+                    }
+                  }
+                },
+                "external_id": "761722cd-d1d7-477b-ac7e-90f9e079dc33",
+                "name": "Primary On-call",
+                "rank": 3
+              },
+              {
+                "aliases": [
+                  "lawrence@incident.io",
+                  "lawrence"
+                ],
+                "attribute_values": {
+                  "abc123": {
+                    "array_value": [
+                      {
+                        "literal": "SEV123"
+                      }
+                    ],
+                    "value": {
+                      "literal": "SEV123"
+                    }
+                  }
+                },
+                "external_id": "761722cd-d1d7-477b-ac7e-90f9e079dc33",
+                "name": "Primary On-call",
+                "rank": 3
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/BulkUpsertEntryPayloadV3"
+            },
+            "maxItems": 250,
+            "minItems": 1,
             "type": "array"
           }
         },
@@ -254482,6 +254676,228 @@
         ]
       }
     },
+    "/v3/catalog_entries/actions/bulk_upsert": {
+      "post": {
+        "description": "Create or update up to 250 entries of one catalog type in a single request, matching them to existing entries by external_id.\n\nAn entry whose external_id matches an existing entry of the type, including an archived one, updates that entry and unarchives it. Restoring an archived entry needs permission to set every attribute of the type, such as team membership. Any other entry is created. Updates replace the entry's name and attribute values, but keep its existing aliases and rank when you omit them. An entry that matches an existing entry and changes nothing is not written, so you can send entries that have not changed.\n\nEither every entry is written, or none are. If any entry can't be written, for example because two entries share an external_id or it sets an attribute you can't change, the request fails with a validation error. When one entry causes the error, its field names that entry by its index, such as entries.3.name. An alias that is already used by another entry fails with the field entries.alias.",
+        "operationId": "Catalog V3#BulkUpsertEntries",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "catalog_type_id": "01GW2G3V0S59R238FAHPDS1R66",
+                "entries": [
+                  {
+                    "aliases": [
+                      "lawrence@incident.io",
+                      "lawrence"
+                    ],
+                    "attribute_values": {
+                      "abc123": {
+                        "array_value": [
+                          {
+                            "literal": "SEV123"
+                          }
+                        ],
+                        "value": {
+                          "literal": "SEV123"
+                        }
+                      }
+                    },
+                    "external_id": "761722cd-d1d7-477b-ac7e-90f9e079dc33",
+                    "name": "Primary On-call",
+                    "rank": 3
+                  },
+                  {
+                    "aliases": [
+                      "lawrence@incident.io",
+                      "lawrence"
+                    ],
+                    "attribute_values": {
+                      "abc123": {
+                        "array_value": [
+                          {
+                            "literal": "SEV123"
+                          }
+                        ],
+                        "value": {
+                          "literal": "SEV123"
+                        }
+                      }
+                    },
+                    "external_id": "761722cd-d1d7-477b-ac7e-90f9e079dc33",
+                    "name": "Primary On-call",
+                    "rank": 3
+                  }
+                ]
+              },
+              "schema": {
+                "$ref": "#/components/schemas/CatalogBulkUpsertEntriesPayloadV3"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content response."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "invalid_request_error: There was a problem with the request, like a missing header or querying a resource that doesn't exist."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "authentication_error: Authentication failed."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "payment_required: The organisation has no credits left for this feature."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "resource_forbidden: Access to this resource is forbidden for the authenticated user."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "not_found: The referenced resource could not be found."
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "method_not_allowed: The endpoint does not support this operation for the specified resource."
+          },
+          "406": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "not_acceptable: Requested a media type this endpoint does not support."
+          },
+          "408": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "request_timeout: The request took too long to process.\n\nclient_timeout: The request was cancelled by the client."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "conflict: Request conflicted with current state of the resource, likely a concurrent update."
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "precondition_failed: A required condition hasn't been met."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "payload_too_large: The request payload is too large."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "validation_error: A required field was not provided, or the provided data was invalid."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "too_many_requests: Too many requests hit the API too quickly. We recommend an exponential backoff of your requests.\n\nrate_limit_reached: The rate limit associated with this resource or API key has been exceeded. Try again later."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "api_error: Something went wrong and has been reported internally."
+          }
+        },
+        "summary": "BulkUpsertEntries Catalog V3",
+        "tags": [
+          "Catalog V3"
+        ],
+        "x-docs-display-name": "Bulk Upsert Entries",
+        "x-docs-group-name": "Catalog Entries V3",
+        "x-docs-resource-type": "CatalogEntryV3",
+        "x-mint": {
+          "content": "🔑 Requires the `catalog_entries.create` and `catalog_entries.update` scopes."
+        },
+        "x-rbac-scopes": [
+          "catalog_entries.create",
+          "catalog_entries.update"
+        ]
+      }
+    },
     "/v3/catalog_entries/{id}": {
       "delete": {
         "description": "Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.",
@@ -291332,7 +291748,7 @@
                     "user_agent": "Chrome/91.0.4472.114"
                   },
                   "metadata": {
-                    "access_mode": "restricted",
+                    "access_mode": "default",
                     "investigation_id": "01FCNDV6P870EA6S7TK1DSYDG0",
                     "outcome": "granted",
                     "surface": "chat"
@@ -291384,7 +291800,7 @@
                     "user_agent": "Chrome/91.0.4472.114"
                   },
                   "metadata": {
-                    "access_mode": "restricted",
+                    "access_mode": "default",
                     "investigation_id": "01FCNDV6P870EA6S7TK1DSYDG0",
                     "outcome": "granted",
                     "surface": "chat",
@@ -291437,7 +291853,7 @@
                     "user_agent": "Chrome/91.0.4472.114"
                   },
                   "metadata": {
-                    "access_mode": "restricted",
+                    "access_mode": "default",
                     "investigation_id": "01FCNDV6P870EA6S7TK1DSYDG0",
                     "outcome": "granted",
                     "surface": "chat",
