@@ -79,6 +79,10 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         EnterPostIncidentFlow,
         #pragma warning restore CS1591
+        [EnumMember(Value = "create_retro_incident_channel")]
+        #pragma warning disable CS1591
+        CreateRetroIncidentChannel,
+        #pragma warning restore CS1591
         [EnumMember(Value = "investigation_feedback")]
         #pragma warning disable CS1591
         InvestigationFeedback,
