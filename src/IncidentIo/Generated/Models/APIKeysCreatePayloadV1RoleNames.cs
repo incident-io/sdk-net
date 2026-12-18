@@ -232,5 +232,9 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         ConnectorToolsUse,
         #pragma warning restore CS1591
+        [EnumMember(Value = "code_viewer")]
+        #pragma warning disable CS1591
+        CodeViewer,
+        #pragma warning restore CS1591
     }
 }
