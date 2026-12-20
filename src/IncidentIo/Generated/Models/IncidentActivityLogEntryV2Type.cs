@@ -219,6 +219,10 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         MicrosoftTeamsAnnouncementReply,
         #pragma warning restore CS1591
+        [EnumMember(Value = "slack_declare_thread_message")]
+        #pragma warning disable CS1591
+        SlackDeclareThreadMessage,
+        #pragma warning restore CS1591
         [EnumMember(Value = "incident_call_transcript_message")]
         #pragma warning disable CS1591
         IncidentCallTranscriptMessage,
