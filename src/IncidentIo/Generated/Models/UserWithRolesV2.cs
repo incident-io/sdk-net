@@ -14,7 +14,7 @@ namespace IncidentIo.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>An access group is a named group of users. Access grants give a group itsprivileges, and every member of the group gets them.Every organisation has base groups (Owner, Admin and Standard), which can be listed andgranted privileges but not changed or deleted. Membership is managed in the dashboard orthrough SCIM, not through this API.</summary>
+        /// <summary>An access group is a named group of users. Access grants give a group itspermissions, and every member of the group gets them.Every organisation has base groups (Owner, Admin and Standard), which can be listed andgranted permissions but not changed or deleted. Membership is managed in the dashboard orthrough SCIM, not through this API.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::IncidentIo.Models.AccessGroupV2? BaseRole { get; set; }

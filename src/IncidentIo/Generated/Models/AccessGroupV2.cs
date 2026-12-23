@@ -8,7 +8,7 @@ using System;
 namespace IncidentIo.Models
 {
     /// <summary>
-    /// An access group is a named group of users. Access grants give a group itsprivileges, and every member of the group gets them.Every organisation has base groups (Owner, Admin and Standard), which can be listed andgranted privileges but not changed or deleted. Membership is managed in the dashboard orthrough SCIM, not through this API.
+    /// An access group is a named group of users. Access grants give a group itspermissions, and every member of the group gets them.Every organisation has base groups (Owner, Admin and Standard), which can be listed andgranted permissions but not changed or deleted. Membership is managed in the dashboard orthrough SCIM, not through this API.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AccessGroupV2 : IAdditionalDataHolder, IParsable
