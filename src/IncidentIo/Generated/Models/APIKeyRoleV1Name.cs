@@ -219,6 +219,10 @@ namespace IncidentIo.Models
         #pragma warning disable CS1591
         AccessGrantsManage,
         #pragma warning restore CS1591
+        [EnumMember(Value = "agent_principals_manage")]
+        #pragma warning disable CS1591
+        AgentPrincipalsManage,
+        #pragma warning restore CS1591
         [EnumMember(Value = "audit_logs_viewer")]
         #pragma warning disable CS1591
         AuditLogsViewer,
