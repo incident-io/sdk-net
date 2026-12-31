@@ -30,6 +30,14 @@ namespace IncidentIo.Models
 #else
         public string IdempotencyKey { get; set; }
 #endif
+        /// <summary>ID of an incident to link to this status page incident.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IncidentId { get; set; }
+#nullable restore
+#else
+        public string IncidentId { get; set; }
+#endif
         /// <summary>Current status for this status page incident</summary>
         public global::IncidentIo.Models.StatusPagesCreateStatusPageIncidentPayloadV2IncidentStatus? IncidentStatus { get; set; }
         /// <summary>Markdown initial update on this status page incident</summary>
@@ -85,6 +93,7 @@ namespace IncidentIo.Models
             {
                 { "component_statuses", n => { ComponentStatuses = n.GetCollectionOfObjectValues<global::IncidentIo.Models.StatusPageIncidentAffectedComponentV2>(global::IncidentIo.Models.StatusPageIncidentAffectedComponentV2.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "idempotency_key", n => { IdempotencyKey = n.GetStringValue(); } },
+                { "incident_id", n => { IncidentId = n.GetStringValue(); } },
                 { "incident_status", n => { IncidentStatus = n.GetEnumValue<global::IncidentIo.Models.StatusPagesCreateStatusPageIncidentPayloadV2IncidentStatus>(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -101,6 +110,7 @@ namespace IncidentIo.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::IncidentIo.Models.StatusPageIncidentAffectedComponentV2>("component_statuses", ComponentStatuses);
             writer.WriteStringValue("idempotency_key", IdempotencyKey);
+            writer.WriteStringValue("incident_id", IncidentId);
             writer.WriteEnumValue<global::IncidentIo.Models.StatusPagesCreateStatusPageIncidentPayloadV2IncidentStatus>("incident_status", IncidentStatus);
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("name", Name);
